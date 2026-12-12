@@ -18,7 +18,7 @@ const freelancerOcc = Math.floor(Math.random() * OCCUPATIONS.length)
 //pulling a random price
 const freelancerPrice = Math.floor(Math.random(PRICE_RANGE.max - PRICE_RANGE.min))
 */
-
+//-------creating one freelancer with all parameters name, occ and rate-------
 function createFreelancer() {
   //pulling a random name
   const freelancerName = NAMES[Math.floor(Math.random() * NAMES.length)];
@@ -32,19 +32,20 @@ function createFreelancer() {
   return {
     name: freelancerName,
     occupation: freelancerOcc,
-    price: freelancerPrice,
+    rate: freelancerPrice,
   };
 }
 
 //console.log(createFreelancer());
 
+//-------creating an array for all freelancers to live-------
 const freelancers = [];
-
-const 
 
 for (let i = 0; i < NUM_FREELANCERS; i++) {
   freelancers.push(createFreelancer());
 }
+//-------creating the average rate of all freelancers-------
+const averageRate = getAvgRate(freelancers);
 
 function getAvgRate(items) {
   const avgRate = items.reduce((accumulator, current) => {
@@ -53,3 +54,26 @@ function getAvgRate(items) {
   }, 0);
   return avgRate / items.length;
 }
+
+//console.log(averageRate);
+
+//---------------------DOM COMPONENTS-----------------------------------
+
+//-------creating the rows in my HTML-------
+function freelancerRow(freelancer) {
+  const tr = document.createElement("tr");
+  console.log(tr);
+  tr.innerHTML = `<td>${freelancer.name}</td> <td>${freelancer.occupation}</td> <td>$${freelancer.rate}</td>`;
+  return tr;
+}
+//console.log(freelancers[0]);
+
+//-------putting all 100 rows into the ** <tbody> **-------
+function freelancerAllRows() {
+  const tbody = document.createElement("tbody");
+  const rows = freelancers.map(freelancerRow);
+  tbody.append(...rows);
+
+  return tbody;
+}
+console.log(freelancerAllRows());
