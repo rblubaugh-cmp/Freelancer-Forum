@@ -77,3 +77,11 @@ function freelancerAllRows() {
   return tbody;
 }
 console.log(freelancerAllRows());
+
+//-------displaying the average rate of the freelancers-------
+
+function freelancerAvgRate() {
+  const p = document.createElement("p");
+  p.textContent = `The average is $${averageRate.toFixed(2)}`;
+  return p;
+}
