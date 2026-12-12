@@ -85,3 +85,14 @@ function freelancerAvgRate() {
   p.textContent = `The average is $${averageRate.toFixed(2)}`;
   return p;
 }
+
+//-------calling render function-------------------------------
+
+function render() {
+  const $app = document.querySelector("#app");
+  $app.innerHTML = `<h1></h1><p id="freelancerAvgRate"></p> <table></table> <tbody id="freelancerAllRows"></tbody>`;
+  $app.querySelector("#freelancerAllRows").replaceWith(freelancerAllRows());
+  $app.querySelector("#freelancerAvgRate").replaceWith(freelancerAvgRate());
+}
+
+render();
