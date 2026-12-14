@@ -82,7 +82,7 @@ console.log(freelancerAllRows());
 
 function freelancerAvgRate() {
   const p = document.createElement("p");
-  p.textContent = `The average is $${averageRate.toFixed(2)}`;
+  p.textContent = `The average rage is $${averageRate.toFixed(2)}`;
   return p;
 }
 
@@ -90,7 +90,20 @@ function freelancerAvgRate() {
 
 function render() {
   const $app = document.querySelector("#app");
-  $app.innerHTML = `<h1></h1><p id="freelancerAvgRate"></p> <table></table> <tbody id="freelancerAllRows"></tbody>`;
+  $app.innerHTML = `
+  <h1>Freelancer Forum</h1>
+  <p id="freelancerAvgRate"></p> 
+  <table> 
+  <thead>
+    <tr>
+        <th>Name</th>
+        <th>Occupation</th>
+        <th>Rate</th>
+    </tr>
+    </thead>
+  <tbody id="freelancerAllRows"></tbody>
+  </table>
+  `;
   $app.querySelector("#freelancerAllRows").replaceWith(freelancerAllRows());
   $app.querySelector("#freelancerAvgRate").replaceWith(freelancerAvgRate());
 }
